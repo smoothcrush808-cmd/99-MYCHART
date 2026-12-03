@@ -295,14 +295,15 @@
     /* 와이드일 땐 화면이 넓어지니 PC처럼 도구 막대를 왼쪽에 */
     html.wide .app {
       grid-template-columns: 46px minmax(0, 1fr);
-      grid-template-rows: auto 1fr;
+      grid-template-rows: auto minmax(0, 1fr); /* 도구 막대가 길어도 차트 줄이 화면 밖으로 밀리지 않게 (12-03 날짜축 사라짐) */
       grid-template-areas: "top top" "tools chart";
     }
     html.wide .tools {
       flex-direction:column; justify-content:flex-start; gap:2px;
       border-top:0; border-right:1px solid var(--border); padding:4px;
     }
-    html.wide .tool { flex:none; padding:7px 0; font-size:0; gap:0; }
+    html.wide .tools { min-height:0; overflow-y:auto; scrollbar-width:none; }
+    html.wide .tool { flex:none; padding:5px 0; font-size:0; gap:0; }
     html.wide .tool svg { width:20px; height:20px; }
     html.wide .logo { display:block; }
     html.wide .hint { bottom:14px; }
@@ -687,6 +688,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.1.0/dist/lightweight-charts.standalone.production.js"></script>
 <!-- 고칠 때마다 v를 올린다: 배포 직후 브라우저가 옛 app.js를 쓰지 않도록 -->
-<script src="app.js?v=32"></script>
+<script src="app.js?v=33"></script>
 </body>
 </html>
